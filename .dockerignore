@@ -1,8 +1,9 @@
 .git
 .github
-frontend
 docs
 backend/target
+frontend/dist
+frontend/node_modules
 **/node_modules
 .env
 *.log
