@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Billing – Bir (Example)",
+    "launchLat": 32.0506,
+    "launchLon": 76.9219,
+    "launchAltM": 2420,
+    "landingLat": 31.9843,
+    "landingLon": 76.9611,
+    "landingAltM": 1370,
+    "country": "India",
+    "region": "Himachal Pradesh",
+    "demGridId": null,
+    "notes": "EXAMPLE SITE — coordinates and altitudes are illustrative and NOT surveyed. Do not use for actual flight planning without verification from local site guides and official sources."
+  },
+  {
+    "id": 2,
+    "name": "Kamshet – Shelar (Example)",
+    "launchLat": 18.6766,
+    "launchLon": 73.5674,
+    "launchAltM": 1050,
+    "landingLat": 18.6612,
+    "landingLon": 73.5513,
+    "landingAltM": 540,
+    "country": "India",
+    "region": "Maharashtra",
+    "demGridId": null,
+    "notes": "EXAMPLE SITE — coordinates and altitudes are illustrative and NOT surveyed. Do not use for actual flight planning without verification from local site guides and official sources."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "EN-B Progression",
+    "category": "EN_B",
+    "trimKmh": 36.0,
+    "sinkMs": 1.11,
+    "notes": "Representative values for an EN-B wing at trim speed. VERIFY against your glider's manufacturer certification sheet before use. Values vary by size and load."
+  },
+  {
+    "id": 2,
+    "name": "EN-C Performance",
+    "category": "EN_C",
+    "trimKmh": 37.0,
+    "sinkMs": 1.03,
+    "notes": "Representative values for an EN-C wing at trim speed. VERIFY against your glider's manufacturer certification sheet before use."
+  },
+  {
+    "id": 3,
+    "name": "CCC Competition",
+    "category": "CCC",
+    "trimKmh": 37.0,
+    "sinkMs": 0.93,
+    "notes": "Representative values for a CCC competition wing at trim speed. VERIFY against your glider's manufacturer certification sheet before use."
+  }
+]

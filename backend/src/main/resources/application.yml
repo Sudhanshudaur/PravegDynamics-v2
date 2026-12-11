@@ -1,0 +1,124 @@
+# =====================================================================
+# PravegDynamics — Backend application configuration
+# =====================================================================
+spring:
+  application:
+    name: praveg-backend
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/${MYSQL_DB:Praveg V2}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:yash}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=60m
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+# =====================================================================
+# Actuator
+# =====================================================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# =====================================================================
+# SpringDoc / Swagger
+# =====================================================================
+springdoc:
+  api-docs:
+    path: /api/v1/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+# =====================================================================
+# PravegDynamics physics and application constants
+# All physics constants are configurable here and must NOT be changed
+# without updating docs/PHYSICS.md. The values here are the defaults.
+# =====================================================================
+praveg:
+  physics:
+    # Fraction of maximum theoretical reach that must be achievable.
+    # 0.8 means 80% of best-glide reach with no wind is the planning envelope.
+    margin: 0.8
+    # Minimum vertical clearance above terrain along the glide line, metres.
+    clearance-m: 50.0
+    # Number of terrain sample points along the straight-line glide path (Step B).
+    terrain-samples: 100
+    # Time step for path simulation, seconds.
+    sim-dt: 1.0
+    # Distance from target within which path simulation declares arrival, metres.
+    arrival-radius-m: 20.0
+    # Ratio r threshold above which verdict is REACHABLE_TIGHT rather than
+    # REACHABLE_WITH_MARGIN. HEURISTIC — not certified; see docs/PHYSICS.md.
+    tight-ratio-threshold: 0.85
+    # Maximum plausible wind speed input; requests above this are rejected (m/s).
+    max-wind-speed-ms: 40.0
+    # Maximum path simulation steps (safety guard against infinite loops).
+    max-sim-steps: 100000
+    # Downsample path to this many points maximum before returning to frontend.
+    max-path-points: 500
+
+  weather:
+    # Open-Meteo forecast cache duration, minutes.
+    cache-minutes: 60
+    # Coordinate rounding precision for cache key (3 decimals ≈ 111 m).
+    coordinate-precision: 3
+    # Maximum Open-Meteo API calls per day (must stay well below 10 000).
+    rate-limit-calls-per-day: ${OPENMETEO_RATE_LIMIT_PER_DAY:9000}
+    # Open-Meteo base URL (override in tests).
+    base-url: https://api.open-meteo.com/v1
+
+  terrain:
+    # Directory containing pre-processed DEM .bin + .json header files.
+    data-dir: ${TERRAIN_DATA_DIR:./data/dem}
+
+  data:
+    # Path to the glider polar presets JSON file.
+    gliders-json: ${GLIDERS_JSON:./data/gliders.json}
+    # Path to the example sites JSON file.
+    sites-json: ${SITES_JSON:./data/sites.json}
+
+# =====================================================================
+# Resilience4j circuit breaker configuration for Open-Meteo client
+# =====================================================================
+resilience4j:
+  circuitbreaker:
+    instances:
+      openmeteo:
+        register-health-indicator: true
+        sliding-window-size: 10
+        permitted-number-of-calls-in-half-open-state: 3
+        sliding-window-type: COUNT_BASED
+        minimum-number-of-calls: 5
+        wait-duration-in-open-state: 30s
+        failure-rate-threshold: 50
+  timelimiter:
+    instances:
+      openmeteo:
+        timeout-duration: 5s

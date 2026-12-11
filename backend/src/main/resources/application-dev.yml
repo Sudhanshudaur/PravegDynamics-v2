@@ -1,0 +1,22 @@
+# =====================================================================
+# Dev profile overrides — activated with SPRING_PROFILES_ACTIVE=dev
+# Uses real MySQL from docker-compose.
+# Weather client returns a fixed stub forecast so the engine can be
+# exercised without hitting Open-Meteo.
+# =====================================================================
+spring:
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    com.pravegdynamics: DEBUG
+    org.springframework.security: INFO
+
+praveg:
+  dev:
+    # When true, the StubWeatherClient is used instead of OpenMeteoClient.
+    use-stub-weather: false
+    # Fixed stub wind used by StubWeatherClient (east m/s, north m/s).
+    stub-wind-east-ms: 0.0
+    stub-wind-north-ms: 0.0

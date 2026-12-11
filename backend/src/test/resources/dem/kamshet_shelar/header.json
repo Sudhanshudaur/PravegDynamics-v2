@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "source": "Synthetic example grid for Kamshet - Shelar (replace with Copernicus DEM GLO-30)",
+  "licence": "Example synthetic data only",
+  "crs": "EPSG:4326",
+  "rows": 60,
+  "cols": 60,
+  "latTop": 18.74,
+  "lonLeft": 73.5,
+  "pixelSizeLat": 0.002372881355932153,
+  "pixelSizeLon": 0.002372881355932213,
+  "latBottom": 18.6,
+  "lonRight": 73.64,
+  "dtype": "float32",
+  "rowOrder": "north_to_south"
+}

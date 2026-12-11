@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "source": "Synthetic example grid for Billing - Bir (replace with Copernicus DEM GLO-30)",
+  "licence": "Example synthetic data only",
+  "crs": "EPSG:4326",
+  "rows": 60,
+  "cols": 60,
+  "latTop": 32.12,
+  "lonLeft": 76.85,
+  "pixelSizeLat": 0.0037288135593220146,
+  "pixelSizeLon": 0.0033898305084746243,
+  "latBottom": 31.9,
+  "lonRight": 77.05,
+  "dtype": "float32",
+  "rowOrder": "north_to_south"
+}

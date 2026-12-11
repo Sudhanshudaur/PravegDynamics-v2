@@ -1,0 +1,38 @@
+# =====================================================================
+# Test profile — activated with SPRING_PROFILES_ACTIVE=test
+# Uses H2 in-memory database so unit/component tests need no container.
+# Integration tests that need MySQL use Testcontainers directly.
+# =====================================================================
+spring:
+  datasource:
+    url: jdbc:h2:mem:praveg_test;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+  flyway:
+    enabled: false   # Flyway disabled for H2 unit tests; schema managed by Hibernate
+
+  cache:
+    type: simple     # Simple map-based cache; no Caffeine needed in tests
+
+logging:
+  level:
+    com.pravegdynamics: DEBUG
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+
+praveg:
+  dev:
+    use-stub-weather: true
+    stub-wind-east-ms: 0.0
+    stub-wind-north-ms: 0.0
+  terrain:
+    data-dir: ./src/test/resources/dem

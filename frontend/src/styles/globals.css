@@ -1,0 +1,250 @@
+/* =====================================================================
+   PravegDynamics — Global CSS
+   Design token system: dark theme default, light theme via .light class.
+   All Tailwind utilities extend these variables.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- CSS Design Tokens ---- */
+:root {
+  /* Surfaces */
+  --bg:           #0B1B26;
+  --surface:      rgba(20, 40, 52, 0.72);
+  --surface-solid:#14283400;
+  --border:       rgba(180, 211, 226, 0.14);
+  --border-hover: rgba(180, 211, 226, 0.28);
+
+  /* Brand */
+  --navy:         #235078;
+  --cobalt:       #1482A5;
+  --pale:         #B4D3E2;
+  --mist:         #D1E0E5;
+
+  /* Text */
+  --text:         #E8F1F5;
+  --text-muted:   #8FA9B6;
+  --text-dim:     #4a6577;
+
+  /* Verdict */
+  --v-margin:     #2FB38A;
+  --v-tight:      #E0A526;
+  --v-no:         #E5604F;
+  --v-info:       #1482A5;
+
+  /* Spacing scale (8px base) */
+  --s1: 0.25rem;  /* 4px  */
+  --s2: 0.5rem;   /* 8px  */
+  --s3: 0.75rem;  /* 12px */
+  --s4: 1rem;     /* 16px */
+  --s5: 1.25rem;  /* 20px */
+  --s6: 1.5rem;   /* 24px */
+  --s8: 2rem;     /* 32px */
+
+  /* Radii */
+  --r-card: 16px;
+  --r-pill: 999px;
+  --r-sm:   8px;
+
+  /* Shadows */
+  --shadow-panel: 0 4px 32px rgba(0,0,0,0.4), 0 1px 0 rgba(180,211,226,0.08) inset;
+  --shadow-card:  0 2px 16px rgba(0,0,0,0.3);
+
+  /* Motion */
+  --dur-fast: 200ms;
+  --dur-base: 300ms;
+  --dur-slow: 350ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Light theme override */
+.light {
+  --bg:           #f0f4f8;
+  --surface:      rgba(255, 255, 255, 0.85);
+  --border:       rgba(35, 80, 120, 0.12);
+  --border-hover: rgba(35, 80, 120, 0.25);
+  --text:         #0d2033;
+  --text-muted:   #4a6577;
+  --text-dim:     #8FA9B6;
+  --shadow-panel: 0 4px 24px rgba(0,0,0,0.12), 0 1px 0 rgba(255,255,255,0.8) inset;
+  --shadow-card:  0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ---- Base layer ---- */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+  }
+
+  /* Tabular numerals for all mono / numeric elements */
+  .font-mono, [data-numeric] {
+    font-variant-numeric: tabular-nums;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Focus rings — WCAG AA visible */
+  :focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Reduced motion — honour prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---- Component layer ---- */
+@layer components {
+  /* Glass panel */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-panel);
+  }
+
+  /* Solid-enough panel for scrollable overlays over WebGL to prevent GPU flicker */
+  .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(180, 211, 226, 0.28) transparent;
+    transform: translateZ(0);
+    will-change: scroll-position;
+  }
+
+  .sidebar-scroll .panel {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: color-mix(in srgb, var(--bg) 90%, var(--pale) 10%);
+  }
+
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    background: rgba(180, 211, 226, 0.28);
+    border-radius: 999px;
+  }
+
+  /* Verdict badge base */
+  .verdict-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    padding: var(--s2) var(--s4);
+    border-radius: var(--r-pill);
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+  }
+
+  .verdict-badge--margin      { background: color-mix(in srgb, var(--v-margin) 18%, transparent); color: var(--v-margin); border: 1px solid color-mix(in srgb, var(--v-margin) 35%, transparent); }
+  .verdict-badge--tight       { background: color-mix(in srgb, var(--v-tight) 18%, transparent);  color: var(--v-tight);  border: 1px solid color-mix(in srgb, var(--v-tight) 35%, transparent); }
+  .verdict-badge--unreachable { background: color-mix(in srgb, var(--v-no) 18%, transparent);     color: var(--v-no);     border: 1px solid color-mix(in srgb, var(--v-no) 35%, transparent); }
+
+  /* Shimmer skeleton */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--surface) 25%,
+      color-mix(in srgb, var(--pale) 8%, var(--surface)) 50%,
+      var(--surface) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: var(--r-sm);
+  }
+
+  /* Leaflet dark-mode tile filter */
+  .dark .leaflet-tile-pane {
+    filter: brightness(0.65) saturate(0.9) hue-rotate(10deg);
+  }
+}
+
+/* ---- Utility layer ---- */
+@layer utilities {
+  .text-primary { color: var(--text); }
+  .text-muted   { color: var(--text-muted); }
+  .text-dim     { color: var(--text-dim); }
+
+  .bg-surface { background: var(--surface); }
+  .bg-canvas  { background: var(--bg); }
+
+  .border-panel { border-color: var(--border); }
+
+  .transition-base {
+    transition: all var(--dur-base) var(--ease-out);
+  }
+}
+
+/* ---- Keyframes ---- */
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes scale-in {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glide path draw animation (SVG stroke-dashoffset) */
+.path-draw {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: draw-path var(--dur-slow) var(--ease-out) forwards;
+}
+
+@keyframes draw-path {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Position map zoom/compass controls cleanly below the floating top bar */
+.maplibregl-map .maplibregl-ctrl-top-right,
+.leaflet-container .leaflet-top.leaflet-right {
+  top: 68px !important;
+  right: 6px !important;
+}
+
+@media (min-width: 768px) {
+  .maplibregl-map .maplibregl-ctrl-bottom-right,
+  .leaflet-container .leaflet-bottom.leaflet-right {
+    right: 460px !important;
+  }
+}
