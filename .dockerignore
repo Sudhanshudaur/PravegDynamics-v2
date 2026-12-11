@@ -1,0 +1,8 @@
+.git
+.github
+frontend
+docs
+backend/target
+**/node_modules
+.env
+*.log
